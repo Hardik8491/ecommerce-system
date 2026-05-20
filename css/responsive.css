@@ -1,0 +1,92 @@
+/* ═══════════════════════════════════════
+   Responsive Breakpoints
+   ═══════════════════════════════════════ */
+
+/* ─── Large Desktop (1200px+) ─────────── */
+@media (min-width: 1200px) {
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+  .dashboard-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ─── Tablet / Medium (768–1199px) ───── */
+@media (max-width: 1199px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .form-card { padding: 28px 24px; }
+}
+
+/* ─── Tablet (max 768px) ──────────────── */
+@media (max-width: 768px) {
+  :root { --nav-height: 60px; }
+
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+
+  .page-header h1 { font-size: 1.4rem; }
+
+  .section-title { font-size: 1.3rem; }
+
+  .cart-layout {
+    flex-direction: column;
+  }
+
+  .payment-layout {
+    flex-direction: column;
+  }
+}
+
+/* ─── Mobile (max 480px) ──────────────── */
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+
+  .form-card { padding: 24px 18px; }
+
+  .table-wrapper { font-size: 0.82rem; }
+
+  tbody td, thead th { padding: 10px 12px; }
+
+  .btn-lg { padding: 12px 20px; font-size: 0.92rem; }
+
+  .search-bar { flex-direction: column; }
+  .search-bar button { width: 100%; }
+
+  .product-card { min-width: 0; }
+
+  .cart-item { flex-wrap: wrap; }
+  .cart-item-img { width: 60px; height: 60px; }
+
+  .page-header { padding: 24px 0; }
+  .admin-content { padding: 14px; }
+}
+
+/* ─── Cart/Payment two-col layout ───── */
+.cart-layout, .payment-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.cart-main, .payment-main { flex: 1; }
+.cart-aside, .payment-aside { width: 340px; flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .cart-aside, .payment-aside { width: 100%; }
+}
+
+/* ─── Profile two-col ─────────────────── */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .profile-layout { grid-template-columns: 1fr; }
+}

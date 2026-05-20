@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { background: var(--navy); display:flex; align-items:center; justify-content:center; min-height:100vh; color:white; text-align:center; }
+    h2 { font-size:1.8rem; font-weight:700; margin:14px 0 6px; }
+    p  { opacity:.7; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div>
+    <i data-lucide="shopping-bag" style="width:60px;height:60px"></i>
+    <h2>ShopEasy</h2>
+    <p>Redirecting…</p>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    var u = load('currentUser', null);
+    setTimeout(function() {
+      location.href = !u ? 'login.html' : u.role === 'admin' ? 'admin.html' : 'home.html';
+    }, 700);
+  </script>
+</body>
+</html>

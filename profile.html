@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+  <div class="page-header">
+    <div class="container">
+      <h1><i data-lucide="user" style="width:24px;height:24px"></i> My Profile</h1>
+      <p>Manage your account information</p>
+    </div>
+  </div>
+
+  <div class="container page">
+    <div class="profile-layout">
+      <div>
+        <div class="profile-side">
+          <div class="profile-avatar">
+            <i data-lucide="user" style="width:40px;height:40px;color:white;opacity:.85"></i>
+          </div>
+          <div class="profile-name" id="pName">—</div>
+          <div class="profile-email" id="pEmail">—</div>
+          <div class="profile-stat">
+            <div class="num" id="pOrders">0</div>
+            <div class="lbl">Orders Placed</div>
+          </div>
+          <p id="pJoined" style="font-size:.75rem;opacity:.6;margin-top:10px">—</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <a href="orders.html" class="btn btn-outline btn-full">
+            <i data-lucide="package" style="width:15px;height:15px"></i> My Orders
+          </a>
+          <a href="feedback.html" class="btn btn-ghost btn-full">
+            <i data-lucide="star" style="width:15px;height:15px"></i> My Feedback
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i data-lucide="user-cog" style="width:18px;height:18px"></i> Account Details</div>
+        <form onsubmit="saveProfile(event)" novalidate>
+          <div class="section-label"><i data-lucide="user" style="width:13px;height:13px"></i> Personal Info</div>
+          <div class="form-row">
+            <div class="form-group"><label for="f-name">Full Name</label><input id="f-name" type="text" class="form-control"></div>
+            <div class="form-group"><label for="f-phone">Phone</label><input id="f-phone" type="tel" class="form-control" maxlength="10"></div>
+          </div>
+          <div class="form-group"><label for="f-email">Email</label><input id="f-email" type="email" class="form-control"></div>
+
+          <div class="divider"></div>
+          <div class="section-label"><i data-lucide="map-pin" style="width:13px;height:13px"></i> Address</div>
+          <div class="form-group"><label for="f-address">Street Address</label><input id="f-address" type="text" class="form-control"></div>
+          <div class="form-row">
+            <div class="form-group"><label for="f-city">City</label><input id="f-city" type="text" class="form-control"></div>
+            <div class="form-group"><label for="f-state">State</label><input id="f-state" type="text" class="form-control"></div>
+          </div>
+          <div class="form-group" style="max-width:48%"><label for="f-zip">PIN Code</label><input id="f-zip" type="text" class="form-control" maxlength="6"></div>
+
+          <button type="submit" class="btn btn-primary"><i data-lucide="save" style="width:15px;height:15px"></i> Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons(); initProfile();</script>
+</body>
+</html>

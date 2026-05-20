@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="admin-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-lbl">Menu</div>
+      <div class="sidebar-item active" data-panel="dashboard">
+        <i data-lucide="layout-dashboard" style="width:16px;height:16px"></i> Dashboard
+      </div>
+      <div class="sidebar-item" data-panel="orders">
+        <i data-lucide="package" style="width:16px;height:16px"></i> Orders
+      </div>
+      <div class="sidebar-item" data-panel="users">
+        <i data-lucide="users" style="width:16px;height:16px"></i> Customers
+      </div>
+      <div class="sidebar-item" data-panel="feedbacks">
+        <i data-lucide="star" style="width:16px;height:16px"></i> Feedbacks
+      </div>
+      <div class="sidebar-lbl">Account</div>
+      <div class="sidebar-item" onclick="doLogout()">
+        <i data-lucide="log-out" style="width:16px;height:16px"></i> Logout
+      </div>
+    </aside>
+
+    <main class="admin-content">
+      <!-- Dashboard panel -->
+      <div id="panel-dashboard" class="panel active">
+        <h2 style="font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:20px">Dashboard Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i data-lucide="users" style="width:20px;height:20px"></i></div>
+            <div><div class="stat-val" id="statUsers">—</div><div class="stat-lbl">Customers</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><i data-lucide="package" style="width:20px;height:20px"></i></div>
+            <div><div class="stat-val" id="statOrders">—</div><div class="stat-lbl">Orders</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon yellow"><i data-lucide="indian-rupee" style="width:20px;height:20px"></i></div>
+            <div><div class="stat-val" id="statRevenue" style="font-size:1.1rem">—</div><div class="stat-lbl">Revenue</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><i data-lucide="star" style="width:20px;height:20px"></i></div>
+            <div><div class="stat-val" id="statFeedback">—</div><div class="stat-lbl">Reviews</div></div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <span><i data-lucide="clock" style="width:16px;height:16px;vertical-align:middle"></i> Recent Orders</span>
+            <button class="btn btn-outline btn-sm" onclick="switchPanel('orders')">View All</button>
+          </div>
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table>
+              <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+              <tbody id="recentOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders panel -->
+      <div id="panel-orders" class="panel">
+        <h2 style="font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:20px">Manage Orders</h2>
+        <div class="admin-card">
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table>
+              <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th><th>Update</th></tr></thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users panel -->
+      <div id="panel-users" class="panel">
+        <h2 style="font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:20px">Customer Management</h2>
+        <div class="admin-card">
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Role</th><th>Orders</th><th>Joined</th></tr></thead>
+              <tbody id="adminUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedbacks panel -->
+      <div id="panel-feedbacks" class="panel">
+        <h2 style="font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:20px">Customer Feedbacks</h2>
+        <div class="admin-card" id="adminFeedbacks"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-wrap"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons(); initAdmin();</script>
+</body>
+</html>

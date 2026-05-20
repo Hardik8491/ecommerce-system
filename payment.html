@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .pay-layout { display:grid; grid-template-columns:1fr 300px; gap:24px; align-items:start; }
+    .card-preview { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%); color:white; border-radius:12px; padding:22px; margin-bottom:18px; font-family:monospace; }
+    .card-num { font-size:1.2rem; letter-spacing:3px; margin:12px 0 8px; }
+    .card-row { display:flex; justify-content:space-between; font-size:.8rem; opacity:.75; }
+    @media(max-width:768px){ .pay-layout{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+  <div class="page-header">
+    <div class="container">
+      <h1><i data-lucide="credit-card" style="width:24px;height:24px"></i> Secure Payment</h1>
+      <p>Your transaction is encrypted and safe</p>
+    </div>
+  </div>
+
+  <div class="container page">
+    <div class="pay-layout">
+      <div class="card">
+        <div class="card-title"><i data-lucide="wallet" style="width:18px;height:18px"></i> Payment Method</div>
+        <div class="pay-tabs">
+          <button class="pay-tab" id="tab-card" onclick="setMethod('card')">
+            <i data-lucide="credit-card" style="width:20px;height:20px"></i> Card
+          </button>
+          <button class="pay-tab" id="tab-upi" onclick="setMethod('upi')">
+            <i data-lucide="smartphone" style="width:20px;height:20px"></i> UPI
+          </button>
+          <button class="pay-tab" id="tab-bank" onclick="setMethod('bank')">
+            <i data-lucide="landmark" style="width:20px;height:20px"></i> Net Banking
+          </button>
+        </div>
+
+        <div id="form-card">
+          <div class="card-preview">
+            <div style="font-size:.65rem;opacity:.6;text-transform:uppercase;letter-spacing:1px">ShopEasy Card</div>
+            <div class="card-num" id="previewNum">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;</div>
+            <div class="card-row">
+              <div><div style="font-size:.6rem;opacity:.5">NAME</div><div id="previewName">YOUR NAME</div></div>
+              <div><div style="font-size:.6rem;opacity:.5">EXPIRES</div><div id="previewExp">MM/YY</div></div>
+            </div>
+          </div>
+          <form onsubmit="submitPayment(event)" novalidate>
+            <div class="form-group">
+              <label for="cardName">Card Holder Name *</label>
+              <input id="cardName" type="text" class="form-control" placeholder="As printed on card"
+                     oninput="document.getElementById('previewName').textContent=this.value||'YOUR NAME'">
+            </div>
+            <div class="form-group">
+              <label for="cardNum">Card Number *</label>
+              <input id="cardNum" type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cardExp">Expiry Date *</label>
+                <input id="cardExp" type="month" class="form-control"
+                       oninput="document.getElementById('previewExp').textContent=this.value||'MM/YY'">
+              </div>
+              <div class="form-group">
+                <label for="cardCvv">CVV *</label>
+                <div class="input-group">
+                  <input id="cardCvv" type="password" class="form-control" placeholder="&bull;&bull;&bull;" maxlength="4">
+                  <button type="button" class="input-eye" onclick="togglePwd(this,'cardCvv')">
+                    <i data-lucide="eye" style="width:15px;height:15px"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-success btn-full btn-lg">
+              <i data-lucide="lock" style="width:16px;height:16px"></i> Pay Now
+            </button>
+          </form>
+        </div>
+
+        <div id="form-upi" style="display:none">
+          <form onsubmit="submitPayment(event)" novalidate>
+            <div class="form-group">
+              <label for="upiId">UPI ID *</label>
+              <input id="upiId" type="text" class="form-control" placeholder="name@upi / name@paytm">
+            </div>
+            <div class="alert alert-info"><i data-lucide="info" style="width:14px;height:14px"></i> A payment request will be sent to your UPI app.</div>
+            <button type="submit" class="btn btn-success btn-full btn-lg">
+              <i data-lucide="lock" style="width:16px;height:16px"></i> Pay via UPI
+            </button>
+          </form>
+        </div>
+
+        <div id="form-bank" style="display:none">
+          <form onsubmit="submitPayment(event)" novalidate>
+            <div class="form-group">
+              <label for="bankSel">Select Bank *</label>
+              <select id="bankSel" class="form-control">
+                <option value="">— Choose your bank —</option>
+                <option>State Bank of India</option><option>HDFC Bank</option>
+                <option>ICICI Bank</option><option>Axis Bank</option>
+                <option>Kotak Mahindra Bank</option><option>Punjab National Bank</option>
+              </select>
+            </div>
+            <div class="alert alert-info"><i data-lucide="info" style="width:14px;height:14px"></i> You will be redirected to your bank's portal.</div>
+            <button type="submit" class="btn btn-success btn-full btn-lg">
+              <i data-lucide="landmark" style="width:16px;height:16px"></i> Pay via Net Banking
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="position:sticky;top:78px">
+          <div class="card-title"><i data-lucide="receipt" style="width:18px;height:18px"></i> Order Summary</div>
+          <div class="order-summary-box" id="paySummary"></div>
+          <div style="margin-top:14px">
+            <a href="cart.html" class="btn btn-outline btn-full btn-sm">
+              <i data-lucide="arrow-left" style="width:14px;height:14px"></i> Back to Cart
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/payment.js"></script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons(); initPayment();</script>
+</body>
+</html>

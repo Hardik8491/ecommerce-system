@@ -1,0 +1,24 @@
+{
+  "products": [
+    { "id": 1, "name": "Pro Laptop 15\"", "category": "Electronics", "price": 65999, "stock": 12, "emoji": "💻", "description": "Intel i7, 16GB RAM, 512GB SSD" },
+    { "id": 2, "name": "Noise-Cancelling Headphones", "category": "Electronics", "price": 8499, "stock": 30, "emoji": "🎧", "description": "Premium wireless audio, 30hr battery" },
+    { "id": 3, "name": "Smartphone Pro Max", "category": "Electronics", "price": 79999, "stock": 8, "emoji": "📱", "description": "6.7\" AMOLED, 200MP camera" },
+    { "id": 4, "name": "4K Smart TV 55\"", "category": "Electronics", "price": 45999, "stock": 5, "emoji": "📺", "description": "Crystal UHD, Dolby Atmos" },
+    { "id": 5, "name": "Men's Casual Shirt", "category": "Clothing", "price": 1299, "stock": 50, "emoji": "👔", "description": "Premium cotton, relaxed fit" },
+    { "id": 6, "name": "Women's Kurta Set", "category": "Clothing", "price": 1899, "stock": 40, "emoji": "👗", "description": "Festive collection, hand-block print" },
+    { "id": 7, "name": "Running Shoes", "category": "Clothing", "price": 3499, "stock": 25, "emoji": "👟", "description": "Lightweight mesh, responsive cushioning" },
+    { "id": 8, "name": "Formal Trousers", "category": "Clothing", "price": 1599, "stock": 35, "emoji": "👖", "description": "Slim fit, wrinkle-resistant" },
+    { "id": 9, "name": "Coffee Maker Deluxe", "category": "Home & Kitchen", "price": 4999, "stock": 20, "emoji": "☕", "description": "12-cup programmable brewer" },
+    { "id": 10, "name": "Air Purifier 360°", "category": "Home & Kitchen", "price": 12999, "stock": 10, "emoji": "💨", "description": "True HEPA, covers 400 sq ft" },
+    { "id": 11, "name": "Stainless Steel Cookware Set", "category": "Home & Kitchen", "price": 5999, "stock": 18, "emoji": "🍳", "description": "5-piece tri-ply, induction compatible" },
+    { "id": 12, "name": "Leather Wallet", "category": "Accessories", "price": 999, "stock": 60, "emoji": "👜", "description": "Genuine leather, RFID-blocking" },
+    { "id": 13, "name": "Smartwatch Series X", "category": "Accessories", "price": 18999, "stock": 15, "emoji": "⌚", "description": "Health tracking, GPS, 10-day battery" },
+    { "id": 14, "name": "Sunglasses UV400", "category": "Accessories", "price": 2199, "stock": 45, "emoji": "🕶️", "description": "Polarized, titanium frame" }
+  ],
+  "demo_credentials": {
+    "admin": { "email": "admin@store.com", "password": "admin123", "role": "admin" },
+    "customer": { "email": "user@store.com", "password": "user123", "role": "customer" }
+  },
+  "order_statuses": ["Confirmed", "In Transit", "Delivered", "Cancelled"],
+  "categories": ["Electronics", "Clothing", "Home & Kitchen", "Accessories"]
+}

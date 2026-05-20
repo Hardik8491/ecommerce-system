@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .hero { background:var(--navy); color:white; padding:40px 0; margin-bottom:32px; }
+    .hero h1 { font-size:1.8rem; font-weight:700; margin-bottom:8px; }
+    .hero p  { color:rgba(255,255,255,.75); margin-bottom:20px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="hero">
+    <div class="container">
+      <h1>Shop Smarter, Live Better</h1>
+      <p>Explore our wide range of products at the best prices.</p>
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search products…">
+        <button onclick="renderProducts()">
+          <i data-lucide="search" style="width:15px;height:15px"></i> Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="catTabs" class="cat-tabs"></div>
+    <div id="productGrid" class="product-grid"></div>
+  </div>
+
+  <footer style="background:var(--navy);color:rgba(255,255,255,.65);text-align:center;padding:22px;margin-top:48px;font-size:.875rem">
+    &copy; 2024 ShopEasy — All rights reserved
+  </footer>
+
+  <div id="toast-wrap"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+  <script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    initShop();
+  </script>
+</body>
+</html>

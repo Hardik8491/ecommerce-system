@@ -1,0 +1,82 @@
+/* ─── Table wrapper ──────────────────── */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: var(--white);
+}
+
+thead th {
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+tbody tr {
+  transition: var(--transition);
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--light); }
+
+tbody td {
+  padding: 14px 18px;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+/* ─── Status badges in table ─────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-confirmed  { background: var(--info-bg);    color: var(--info);    }
+.status-in-transit { background: var(--warning-bg); color: var(--warning); }
+.status-delivered  { background: var(--success-bg); color: var(--success); }
+.status-cancelled  { background: var(--danger-bg);  color: var(--danger);  }
+
+/* ─── Order ID cell ──────────────────── */
+.order-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  background: var(--light);
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ─── Action cell buttons ────────────── */
+.table-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ─── Empty table row ────────────────── */
+.empty-row td {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-style: italic;
+}

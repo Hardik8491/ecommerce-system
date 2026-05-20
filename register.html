@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — ShopEasy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card wide">
+    <div class="auth-logo">
+      <div class="logo-circle">
+        <i data-lucide="user-plus" style="width:24px;height:24px;color:white"></i>
+      </div>
+      <h2>Create Account</h2>
+      <p>Join ShopEasy and start shopping today</p>
+    </div>
+
+    <form id="registerForm" novalidate>
+      <div class="section-label"><i data-lucide="user" style="width:13px;height:13px"></i> Personal Info</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg-name">Full Name *</label>
+          <input id="reg-name" type="text" class="form-control" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label for="reg-phone">Phone Number *</label>
+          <input id="reg-phone" type="tel" class="form-control" placeholder="10-digit number" maxlength="10">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg-email">Email Address *</label>
+          <input id="reg-email" type="email" class="form-control" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="reg-pass">Password *</label>
+          <div class="input-group">
+            <input id="reg-pass" type="password" class="form-control" placeholder="Min 6 characters">
+            <button type="button" class="input-eye" onclick="togglePwd(this,'reg-pass')">
+              <i data-lucide="eye" style="width:15px;height:15px"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="form-group" style="max-width:48%">
+        <label for="reg-conf">Confirm Password *</label>
+        <div class="input-group">
+          <input id="reg-conf" type="password" class="form-control" placeholder="Repeat password">
+          <button type="button" class="input-eye" onclick="togglePwd(this,'reg-conf')">
+            <i data-lucide="eye" style="width:15px;height:15px"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label"><i data-lucide="map-pin" style="width:13px;height:13px"></i> Address</div>
+
+      <div class="form-group">
+        <label for="reg-addr">Street Address *</label>
+        <input id="reg-addr" type="text" class="form-control" placeholder="House No., Street, Locality">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg-city">City *</label>
+          <input id="reg-city" type="text" class="form-control" placeholder="City">
+        </div>
+        <div class="form-group">
+          <label for="reg-state">State *</label>
+          <select id="reg-state" class="form-control">
+            <option value="">Select State</option>
+            <option>Andhra Pradesh</option><option>Delhi</option><option>Goa</option>
+            <option>Gujarat</option><option>Haryana</option><option>Karnataka</option>
+            <option>Kerala</option><option>Maharashtra</option><option>Punjab</option>
+            <option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option>
+            <option>Uttar Pradesh</option><option>West Bengal</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="max-width:48%">
+        <label for="reg-zip">PIN Code *</label>
+        <input id="reg-zip" type="text" class="form-control" placeholder="6-digit PIN" maxlength="6">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:8px">
+        Create Account <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+      </button>
+    </form>
+
+    <p class="form-link">Already have an account? <a href="login.html">Sign in</a></p>
+  </div>
+</div>
+
+<div id="toast-wrap"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  document.getElementById('registerForm').addEventListener('submit', function(e) { doRegister(e); });
+</script>
+</body>
+</html>
