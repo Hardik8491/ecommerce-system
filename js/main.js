@@ -48,9 +48,11 @@ function renderNavbar() {
     { href:'feedback.html',icon:'star',           label:'Feedback' },
   ];
   var adminLinks = [
-    { href:'admin.html', icon:'layout-dashboard', label:'Dashboard' },
-    { href:'admin.html', icon:'package',           label:'Orders' },
-    { href:'admin.html', icon:'users',             label:'Customers' },
+    { href:'admin.html',             icon:'layout-dashboard', label:'Dashboard' },
+    { href:'admin-products.html',    icon:'boxes',            label:'Products' },
+    { href:'admin-orders.html',      icon:'package',          label:'Orders' },
+    { href:'admin-customers.html',   icon:'users',            label:'Customers' },
+    { href:'admin-feedback.html',    icon:'star',             label:'Feedback' },
   ];
 
   var links = user ? (user.role === 'admin' ? adminLinks : customerLinks) : [];

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Customers - Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1><i data-lucide="users" style="width:24px;height:24px"></i> All Customers</h1>
+      <p>Review registered customer accounts</p>
+    </div>
+  </div>
+
+  <div class="container page">
+    <div class="admin-subnav">
+      <a href="admin.html"><i data-lucide="layout-dashboard" style="width:14px;height:14px"></i> Dashboard</a>
+      <a href="admin-products.html"><i data-lucide="boxes" style="width:14px;height:14px"></i> Products</a>
+      <a href="admin-add-product.html"><i data-lucide="plus-circle" style="width:14px;height:14px"></i> Add Product</a>
+      <a href="admin-orders.html"><i data-lucide="package" style="width:14px;height:14px"></i> Orders</a>
+      <a href="admin-customers.html"><i data-lucide="users" style="width:14px;height:14px"></i> Customers</a>
+      <a href="admin-search-order.html"><i data-lucide="search" style="width:14px;height:14px"></i> Search Order</a>
+      <a href="admin-cancel-order.html"><i data-lucide="x-circle" style="width:14px;height:14px"></i> Cancel Order</a>
+      <a href="admin-feedback.html"><i data-lucide="star" style="width:14px;height:14px"></i> Feedback</a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Role</th><th>Orders</th><th>Joined</th></tr>
+        </thead>
+        <tbody id="adminCustomersBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="toast-wrap"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons(); initAdminCustomersPage();</script>
+</body>
+</html>

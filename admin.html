@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard — ShopEasy</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
@@ -19,8 +20,20 @@
       <div class="sidebar-item" data-panel="orders">
         <i data-lucide="package" style="width:16px;height:16px"></i> Orders
       </div>
+      <div class="sidebar-item" onclick="location.href='admin-products.html'">
+        <i data-lucide="boxes" style="width:16px;height:16px"></i> Products
+      </div>
+      <div class="sidebar-item" onclick="location.href='admin-add-product.html'">
+        <i data-lucide="plus-circle" style="width:16px;height:16px"></i> Add Product
+      </div>
       <div class="sidebar-item" data-panel="users">
         <i data-lucide="users" style="width:16px;height:16px"></i> Customers
+      </div>
+      <div class="sidebar-item" onclick="location.href='admin-search-order.html'">
+        <i data-lucide="search" style="width:16px;height:16px"></i> Search Order
+      </div>
+      <div class="sidebar-item" onclick="location.href='admin-cancel-order.html'">
+        <i data-lucide="x-circle" style="width:16px;height:16px"></i> Cancel Order
       </div>
       <div class="sidebar-item" data-panel="feedbacks">
         <i data-lucide="star" style="width:16px;height:16px"></i> Feedbacks

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancel Order - Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <div class="page-header" style="background:var(--red)">
+    <div class="container">
+      <h1><i data-lucide="x-circle" style="width:24px;height:24px"></i> Cancel Order</h1>
+      <p>Cancel confirmed orders on request</p>
+    </div>
+  </div>
+
+  <div class="container page">
+    <div class="admin-subnav">
+      <a href="admin.html"><i data-lucide="layout-dashboard" style="width:14px;height:14px"></i> Dashboard</a>
+      <a href="admin-products.html"><i data-lucide="boxes" style="width:14px;height:14px"></i> Products</a>
+      <a href="admin-add-product.html"><i data-lucide="plus-circle" style="width:14px;height:14px"></i> Add Product</a>
+      <a href="admin-orders.html"><i data-lucide="package" style="width:14px;height:14px"></i> Orders</a>
+      <a href="admin-customers.html"><i data-lucide="users" style="width:14px;height:14px"></i> Customers</a>
+      <a href="admin-search-order.html"><i data-lucide="search" style="width:14px;height:14px"></i> Search Order</a>
+      <a href="admin-cancel-order.html"><i data-lucide="x-circle" style="width:14px;height:14px"></i> Cancel Order</a>
+      <a href="admin-feedback.html"><i data-lucide="star" style="width:14px;height:14px"></i> Feedback</a>
+    </div>
+
+    <div class="auth-card" style="max-width:640px;margin:0 auto">
+      <div class="auth-logo">
+        <div class="logo-circle" style="background:var(--red)"><i data-lucide="alert-triangle" style="width:24px;height:24px;color:white"></i></div>
+        <h2>Cancel Confirmed Order</h2>
+        <p>Only orders with status Confirmed can be cancelled</p>
+      </div>
+
+      <div class="form-group">
+        <label for="cancelOrderSelect">Select Order *</label>
+        <select id="cancelOrderSelect" class="form-control"></select>
+      </div>
+
+      <div id="cancelOrderSummary" class="order-summary-box" style="margin-bottom:16px"></div>
+
+      <button id="cancelOrderBtn" class="btn btn-danger" style="width:100%">
+        <i data-lucide="x" style="width:14px;height:14px"></i> Cancel Order
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-wrap"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons(); initAdminCancelOrder();</script>
+</body>
+</html>
